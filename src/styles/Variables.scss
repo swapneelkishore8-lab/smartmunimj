@@ -1,0 +1,44 @@
+// Color Variables
+$primary: #8b5cf6;
+$secondary: #22d3ee;
+$accent: #4f46e5;
+$success: #10b981;
+$warning: #f59e0b;
+$danger: #ef4444;
+
+// Background Colors
+$bg-primary: #040510;
+$bg-secondary: #0b0d1a;
+$bg-card: rgba(255, 255, 255, 0.05);
+$bg-glass: rgba(255, 255, 255, 0.08);
+
+// Text Colors
+$text-primary: #eaf0ff;
+$text-secondary: #9da9c6;
+$text-muted: #6b7280;
+
+// Border
+$border-color: rgba(255, 255, 255, 0.12);
+
+// Spacing
+$spacing-xs: 0.5rem;
+$spacing-sm: 1rem;
+$spacing-md: 1.5rem;
+$spacing-lg: 2rem;
+$spacing-xl: 3rem;
+
+// Border Radius
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 16px;
+$radius-xl: 24px;
+
+// Shadows
+$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+$shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
+$shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+// Transitions
+$transition-fast: 0.2s ease;
+$transition-base: 0.3s ease;
+$transition-slow: 0.5s ease;

@@ -1,0 +1,922 @@
+// Color Variables
+$primary: #8b5cf6;
+$secondary: #22d3ee;
+$accent: #4f46e5;
+$success: #10b981;
+$warning: #f59e0b;
+$danger: #ef4444;
+
+// Background Colors
+$bg-primary: #040510;
+$bg-secondary: #0b0d1a;
+$bg-card: rgba(255, 255, 255, 0.05);
+$bg-glass: rgba(255, 255, 255, 0.08);
+
+// Text Colors
+$text-primary: #eaf0ff;
+$text-secondary: #9da9c6;
+$text-muted: #6b7280;
+
+// Border
+$border-color: rgba(255, 255, 255, 0.12);
+
+// Spacing
+$spacing-xs: 0.5rem;
+$spacing-sm: 1rem;
+$spacing-md: 1.5rem;
+$spacing-lg: 2rem;
+$spacing-xl: 3rem;
+
+// Border Radius
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 16px;
+$radius-xl: 24px;
+
+// Shadows
+$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+$shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
+$shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.3);
+
+// Transitions
+$transition-fast: 0.2s ease;
+$transition-base: 0.3s ease;
+$transition-slow: 0.5s ease;
+
+.app-container {
+  display: flex;
+  min-height: 100vh;
+  background: radial-gradient(
+      circle at 15% 20%,
+      rgba(139, 92, 246, 0.08),
+      transparent 28%
+    ),
+    radial-gradient(circle at 80% 5%, rgba(34, 211, 238, 0.08), transparent 26%),
+    $bg-primary;
+}
+
+// Sidebar Styles
+.sidebar {
+  width: 280px;
+  min-height: 100vh;
+  background: rgba(11, 13, 26, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-right: 1px solid $border-color;
+  padding: $spacing-lg;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+
+  .sidebar-header {
+    margin-bottom: $spacing-xl;
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: $text-primary;
+
+      .logo-icon {
+        font-size: 2rem;
+      }
+
+      .logo-text {
+        background: linear-gradient(135deg, $primary, $secondary);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+    }
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-xs;
+    flex: 1;
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+      padding: $spacing-sm $spacing-md;
+      border: none;
+      background: transparent;
+      color: $text-secondary;
+      border-radius: $radius-md;
+      cursor: pointer;
+      transition: all $transition-base;
+      font-size: 0.95rem;
+
+      &:hover {
+        background: $bg-glass;
+        color: $text-primary;
+      }
+
+      &.active {
+        background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(34, 211, 238, 0.1));
+        color: $text-primary;
+        border-left: 3px solid $primary;
+      }
+    }
+  }
+
+  .sidebar-footer {
+    margin-top: auto;
+
+    .upgrade-card {
+      background: $bg-glass;
+      backdrop-filter: blur(20px);
+      padding: $spacing-md;
+      border-radius: $radius-md;
+      border: 1px solid $border-color;
+
+      p {
+        font-size: 0.85rem;
+        color: $text-secondary;
+        margin-bottom: $spacing-sm;
+      }
+
+      .progress-bar {
+        height: 6px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 3px;
+        overflow: hidden;
+        margin-bottom: $spacing-sm;
+
+        .progress-fill {
+          height: 100%;
+          background: linear-gradient(90deg, $primary, $secondary);
+          transition: width $transition-base;
+        }
+      }
+
+      .upgrade-btn {
+        width: 100%;
+        padding: $spacing-xs $spacing-sm;
+        background: linear-gradient(135deg, $primary, $secondary);
+        border: none;
+        border-radius: $radius-sm;
+        color: white;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform $transition-fast;
+
+        &:hover {
+          transform: translateY(-2px);
+        }
+      }
+    }
+  }
+}
+
+// Main Content
+.main-content {
+  margin-left: 280px;
+  flex: 1;
+  padding: $spacing-lg;
+  min-height: 100vh;
+}
+
+// Common Card Styles
+.card {
+  background: $bg-glass;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid $border-color;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  transition: all $transition-base;
+
+  &:hover {
+    border-color: rgba(139, 92, 246, 0.3);
+    box-shadow: $shadow-md;
+  }
+
+  h3 {
+    margin-bottom: $spacing-md;
+    color: $text-primary;
+    font-size: 1.2rem;
+  }
+}
+
+// Dashboard Styles
+.dashboard {
+  .dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: $spacing-xl;
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: $spacing-xs;
+      background: linear-gradient(135deg, $text-primary, $text-secondary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .welcome-text {
+      color: $text-secondary;
+      font-size: 0.95rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: $spacing-md;
+
+      .time-range-selector {
+        display: flex;
+        gap: $spacing-xs;
+        background: $bg-glass;
+        padding: $spacing-xs;
+        border-radius: $radius-md;
+        border: 1px solid $border-color;
+
+        .time-btn {
+          padding: $spacing-xs $spacing-sm;
+          background: transparent;
+          border: none;
+          color: $text-secondary;
+          border-radius: $radius-sm;
+          cursor: pointer;
+          transition: all $transition-fast;
+          font-size: 0.85rem;
+
+          &:hover {
+            color: $text-primary;
+            background: rgba(255, 255, 255, 0.05);
+          }
+
+          &.active {
+            background: linear-gradient(135deg, $primary, $secondary);
+            color: white;
+          }
+        }
+      }
+
+      .user-profile {
+        .avatar {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background: linear-gradient(135deg, $primary, $secondary);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: 600;
+          cursor: pointer;
+        }
+      }
+    }
+  }
+
+  .dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: $spacing-lg;
+
+    .income-card,
+    .expense-card,
+    .budget-card,
+    .savings-card {
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: $spacing-sm;
+        margin-bottom: $spacing-md;
+        color: $text-secondary;
+        font-size: 0.9rem;
+      }
+
+      .card-content {
+        h2 {
+          font-size: 2rem;
+          margin-bottom: $spacing-xs;
+          color: $text-primary;
+        }
+
+        .period {
+          color: $text-secondary;
+          font-size: 0.85rem;
+          margin-bottom: $spacing-sm;
+        }
+
+        .trend {
+          display: flex;
+          align-items: center;
+          gap: $spacing-xs;
+          font-size: 0.85rem;
+
+          .trend-up {
+            color: $success;
+          }
+
+          .trend-down {
+            color: $danger;
+          }
+        }
+
+        .progress-bar {
+          height: 8px;
+          background: rgba(255, 255, 255, 0.1);
+          border-radius: 4px;
+          overflow: hidden;
+          margin: $spacing-sm 0;
+
+          .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, $primary, $secondary);
+            transition: width $transition-base;
+
+            &.savings {
+              background: linear-gradient(90deg, $success, $secondary);
+            }
+          }
+        }
+
+        .budget-text,
+        .savings-text {
+          font-size: 0.85rem;
+          color: $text-secondary;
+        }
+      }
+    }
+
+    .chart-card {
+      grid-column: span 2;
+
+      @media (max-width: 768px) {
+        grid-column: span 1;
+      }
+    }
+
+    .transactions-card {
+      grid-column: span 2;
+
+      @media (max-width: 768px) {
+        grid-column: span 1;
+      }
+    }
+  }
+}
+
+// Expense Tracker Styles
+.expense-tracker {
+  .page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: $spacing-xl;
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: $spacing-xs;
+    }
+
+    p {
+      color: $text-secondary;
+    }
+  }
+
+  .filters-section {
+    display: flex;
+    gap: $spacing-md;
+    margin-bottom: $spacing-lg;
+    flex-wrap: wrap;
+
+    .search-box {
+      flex: 1;
+      min-width: 250px;
+      display: flex;
+      align-items: center;
+      gap: $spacing-sm;
+      background: $bg-glass;
+      padding: $spacing-sm $spacing-md;
+      border-radius: $radius-md;
+      border: 1px solid $border-color;
+
+      input {
+        flex: 1;
+        background: transparent;
+        border: none;
+        color: $text-primary;
+        outline: none;
+        font-size: 0.95rem;
+
+        &::placeholder {
+          color: $text-secondary;
+        }
+      }
+    }
+
+    .category-filters {
+      display: flex;
+      gap: $spacing-xs;
+      flex-wrap: wrap;
+
+      .filter-btn {
+        padding: $spacing-xs $spacing-md;
+        background: $bg-glass;
+        border: 1px solid $border-color;
+        border-radius: $radius-md;
+        color: $text-secondary;
+        cursor: pointer;
+        transition: all $transition-fast;
+        font-size: 0.85rem;
+
+        &:hover {
+          border-color: $primary;
+          color: $text-primary;
+        }
+
+        &.active {
+          background: linear-gradient(135deg, $primary, $secondary);
+          border-color: transparent;
+          color: white;
+        }
+      }
+    }
+  }
+
+  .expenses-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: $spacing-md;
+    margin-bottom: $spacing-lg;
+
+    .summary-card {
+      background: $bg-glass;
+      backdrop-filter: blur(20px);
+      padding: $spacing-md;
+      border-radius: $radius-md;
+      border: 1px solid $border-color;
+
+      h3 {
+        font-size: 0.85rem;
+        color: $text-secondary;
+        margin-bottom: $spacing-xs;
+      }
+
+      .amount {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: $text-primary;
+
+        &.income {
+          color: $success;
+        }
+      }
+    }
+  }
+}
+
+// Expense List Styles
+.expense-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-sm;
+
+  .expense-item {
+    display: flex;
+    gap: $spacing-md;
+    padding: $spacing-md;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: $radius-md;
+    border: 1px solid $border-color;
+    transition: all $transition-fast;
+    position: relative;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(139, 92, 246, 0.3);
+    }
+
+    .expense-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: $radius-md;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .expense-details {
+      flex: 1;
+
+      .expense-main {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: $spacing-xs;
+
+        h4 {
+          color: $text-primary;
+          font-size: 1rem;
+        }
+
+        .amount {
+          font-weight: 600;
+          font-size: 1.1rem;
+
+          &.positive {
+            color: $success;
+          }
+
+          &.negative {
+            color: $danger;
+          }
+        }
+      }
+
+      .expense-meta {
+        display: flex;
+        gap: $spacing-md;
+        align-items: center;
+        font-size: 0.85rem;
+        color: $text-secondary;
+
+        .category {
+          font-weight: 500;
+        }
+
+        .date {
+          display: flex;
+          align-items: center;
+          gap: $spacing-xs;
+        }
+      }
+
+      .expense-notes {
+        margin-top: $spacing-xs;
+        font-size: 0.85rem;
+        color: $text-secondary;
+        font-style: italic;
+      }
+    }
+
+    .delete-btn {
+      position: absolute;
+      top: $spacing-sm;
+      right: $spacing-sm;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(239, 68, 68, 0.2);
+      color: $danger;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: all $transition-fast;
+
+      &:hover {
+        background: $danger;
+        color: white;
+      }
+    }
+
+    &:hover .delete-btn {
+      opacity: 1;
+    }
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: $spacing-xl;
+    color: $text-secondary;
+  }
+}
+
+// Expense Form Styles
+.expense-form {
+  background: $bg-secondary;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  max-width: 500px;
+  width: 100%;
+
+  .form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: $spacing-lg;
+
+    h2 {
+      color: $text-primary;
+    }
+
+    .close-btn {
+      background: transparent;
+      border: none;
+      color: $text-secondary;
+      cursor: pointer;
+      padding: $spacing-xs;
+      border-radius: $radius-sm;
+      transition: all $transition-fast;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.05);
+        color: $text-primary;
+      }
+    }
+  }
+
+  .form-group {
+    margin-bottom: $spacing-md;
+
+    label {
+      display: block;
+      margin-bottom: $spacing-xs;
+      color: $text-secondary;
+      font-size: 0.9rem;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      padding: $spacing-sm $spacing-md;
+      background: $bg-glass;
+      border: 1px solid $border-color;
+      border-radius: $radius-md;
+      color: $text-primary;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all $transition-fast;
+
+      &:focus {
+        border-color: $primary;
+        box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+      }
+    }
+
+    .radio-group {
+      display: flex;
+      gap: $spacing-md;
+
+      .radio-label {
+        display: flex;
+        align-items: center;
+        gap: $spacing-xs;
+        cursor: pointer;
+        color: $text-secondary;
+
+        input[type='radio'] {
+          width: auto;
+        }
+      }
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    gap: $spacing-md;
+    margin-top: $spacing-lg;
+  }
+}
+
+// Button Styles
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: $spacing-sm $spacing-lg;
+  background: linear-gradient(135deg, $primary, $secondary);
+  border: none;
+  border-radius: $radius-md;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all $transition-base;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(139, 92, 246, 0.4);
+  }
+}
+
+.btn-secondary {
+  padding: $spacing-sm $spacing-lg;
+  background: $bg-glass;
+  border: 1px solid $border-color;
+  border-radius: $radius-md;
+  color: $text-primary;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all $transition-base;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: $primary;
+  }
+}
+
+// Auth Styles
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-lg;
+  background: radial-gradient(
+    circle at 15% 20%,
+    rgba(139, 92, 246, 0.08),
+    transparent 28%
+  ),
+  radial-gradient(circle at 80% 5%, rgba(34, 211, 238, 0.08), transparent 26%),
+  $bg-primary;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 450px;
+  background: $bg-glass;
+  backdrop-filter: blur(20px);
+  border: 1px solid $border-color;
+  border-radius: $radius-xl;
+  padding: $spacing-xl;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: $spacing-xl;
+
+  .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: $spacing-sm;
+    margin-bottom: $spacing-md;
+    font-size: 1.5rem;
+    font-weight: 700;
+
+    .logo-icon {
+      font-size: 2rem;
+    }
+
+    .logo-text {
+      background: linear-gradient(135deg, $primary, $secondary);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
+  h2 {
+    margin-bottom: $spacing-xs;
+    color: $text-primary;
+  }
+
+  p {
+    color: $text-secondary;
+  }
+}
+
+.auth-form {
+  .form-group {
+    margin-bottom: $spacing-md;
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: $spacing-xs;
+      margin-bottom: $spacing-xs;
+      color: $text-secondary;
+      font-size: 0.9rem;
+    }
+
+    input {
+      width: 100%;
+      padding: $spacing-sm $spacing-md;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid $border-color;
+      border-radius: $radius-md;
+      color: $text-primary;
+      font-size: 0.95rem;
+      outline: none;
+      transition: all $transition-fast;
+
+      &:focus {
+        border-color: $primary;
+        box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+      }
+
+      &::placeholder {
+        color: $text-secondary;
+      }
+    }
+  }
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: $spacing-lg;
+  color: $text-secondary;
+
+  .link-btn {
+    background: none;
+    border: none;
+    color: $primary;
+    cursor: pointer;
+    text-decoration: underline;
+    font-weight: 500;
+
+    &:hover {
+      color: $secondary;
+    }
+  }
+}
+
+.loading-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: $text-secondary;
+}
+
+// Responsive Design
+@media (max-width: 1200px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform $transition-base;
+    z-index: 1000;
+
+    &.open {
+      transform: translateX(0);
+    }
+  }
+
+  .main-content {
+    margin-left: 0;
+    padding: $spacing-md;
+  }
+
+  .dashboard-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+    gap: $spacing-md;
+
+    .header-actions {
+      width: 100%;
+      flex-direction: column;
+      gap: $spacing-sm;
+    }
+  }
+
+  .filters-section {
+    flex-direction: column;
+  }
+
+  .expenses-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-card,
+  .transactions-card {
+    grid-column: span 1 !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: $spacing-sm;
+
+    h1 {
+      font-size: 1.5rem;
+    }
+  }
+
+  .card {
+    padding: $spacing-md;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
